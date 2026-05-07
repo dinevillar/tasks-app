@@ -9,8 +9,12 @@ services:
       - "4000:4000"
     environment:
       - PORT=4000
+      - DATABASE_URL=file:./dev.db?connection_limit=1
     volumes:
+      - ./backend:/app
+      - /app/node_modules
       - ./backend/prisma:/app/prisma
+    command: npm run dev
 
   frontend:
     build:
@@ -20,5 +24,9 @@ services:
       - "5173:5173"
     environment:
       - VITE_API_URL=http://localhost:4000/graphql
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    command: npm run dev -- --host 0.0.0.0
     depends_on:
       - backend

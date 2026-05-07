@@ -24,8 +24,16 @@ export const typeDefs = `#graphql
     status: String!
     project: Project!
     assignee: User
+    comments: [Comment!]!
     createdAt: String!
     updatedAt: String!
+  }
+
+  type Comment {
+    id: ID!
+    content: String!
+    user: User!
+    createdAt: String!
   }
 
   type PageAnalytics {
@@ -45,6 +53,7 @@ export const typeDefs = `#graphql
     projects: [Project!]!
     project(id: ID!): Project
     tasks(projectId: ID!): [Task!]!
+    task(id: ID!): Task
     analytics: [PageAnalytics!]!
   }
 
@@ -58,8 +67,11 @@ export const typeDefs = `#graphql
     
     createTask(title: String!, description: String, projectId: ID!, assigneeId: ID): Task!
     updateTaskStatus(id: ID!, status: String!): Task!
+    updateTask(id: ID!, title: String, description: String, status: String, assigneeId: ID): Task!
     assignTask(id: ID!, assigneeId: ID!): Task!
     deleteTask(id: ID!): Boolean!
+
+    addComment(taskId: ID!, content: String!): Comment!
     
     trackPageView(path: String!): PageAnalytics!
   }

@@ -19,7 +19,7 @@ export const resolvers = {
     project: async (_: any, { id }: { id: string }) => {
       return prisma.project.findUnique({
         where: { id },
-        include: { tasks: { include: { assignee: true } } }
+        include: { tasks: { include: { assignee: true, comments: { include: { user: true } } } } }
       });
     },
     tasks: async (_: any, { projectId }: { projectId: string }) => {
@@ -27,6 +27,12 @@ export const resolvers = {
         where: { projectId },
         include: { assignee: true },
         orderBy: { createdAt: 'desc' }
+      });
+    },
+    task: async (_: any, { id }: { id: string }) => {
+      return prisma.task.findUnique({
+        where: { id },
+        include: { project: true, assignee: true, comments: { include: { user: true } } }
       });
     },
     analytics: async () => {
@@ -107,6 +113,25 @@ export const resolvers = {
       if (!context.user) throw new Error('Not authenticated');
       await prisma.task.delete({ where: { id } });
       return true;
+    },
+    updateTask: async (_: any, { id, title, description, status, assigneeId }: any, context: any) => {
+      if (!context.user) throw new Error('Not authenticated');
+      return prisma.task.update({
+        where: { id },
+        data: { title, description, status, assigneeId },
+        include: { project: true, assignee: true, comments: { include: { user: true } } }
+      });
+    },
+    addComment: async (_: any, { taskId, content }: any, context: any) => {
+      if (!context.user) throw new Error('Not authenticated');
+      return prisma.comment.create({
+        data: {
+          content,
+          taskId,
+          userId: context.user.id
+        },
+        include: { user: true }
+      });
     },
 
     trackPageView: async (_: any, { path }: any) => {
