@@ -42,11 +42,15 @@ Taskify is a modern, full-stack project management application built as part of 
    ```bash
    docker-compose up -d --build
    ```
-3. Seed the database with sample data:
+3. Sync the database with prisma schema:
+   ```bash
+   docker-compose exec backend npx prisma db push
+   ```
+4. Seed the database with sample data:
    ```bash
    docker-compose exec backend npx prisma db seed
    ```
-4. Access the application:
+5. Access the application:
    - **Frontend**: [http://localhost:5173](http://localhost:5173)
    - **Backend (GraphQL)**: [http://localhost:4000/graphql](http://localhost:4000/graphql)
 
