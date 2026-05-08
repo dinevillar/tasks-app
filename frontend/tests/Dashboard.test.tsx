@@ -13,8 +13,24 @@ const mocks = [
     result: {
       data: {
         projects: [
-          { id: '1', name: 'Project Alpha', status: 'ACTIVE', description: 'Description A', tasks: [] },
-          { id: '2', name: 'Project Beta', status: 'COMPLETED', description: 'Description B', tasks: [] },
+          {
+            __typename: 'Project',
+            id: '1',
+            name: 'Project Alpha',
+            status: 'ACTIVE',
+            description: 'Description A',
+            createdAt: '2026-05-07T00:00:00Z',
+            tasks: [],
+          },
+          {
+            __typename: 'Project',
+            id: '2',
+            name: 'Project Beta',
+            status: 'COMPLETED',
+            description: 'Description B',
+            createdAt: '2026-05-08T00:00:00Z',
+            tasks: [],
+          },
         ],
       },
     },
@@ -26,17 +42,35 @@ const mocks = [
     result: {
       data: {
         analytics: [
-          { id: 'a1', path: '/', views: 10, updatedAt: '2026-05-07' },
+          {
+            __typename: 'Analytics',
+            id: 'a1',
+            path: '/',
+            views: 10,
+          },
         ],
       },
     },
   },
 ];
 
+const loadingMocks = [
+  {
+    request: { query: GET_PROJECTS },
+    delay: 1000000,
+    result: { data: { projects: [] } },
+  },
+  {
+    request: { query: GET_ANALYTICS },
+    delay: 1000000,
+    result: { data: { analytics: [] } },
+  },
+];
+
 describe('Dashboard Component', () => {
   it('renders loading state initially', () => {
     render(
-      <MockedProvider mocks={[]} addTypename={false}>
+      <MockedProvider mocks={loadingMocks}>
         <BrowserRouter>
           <Dashboard />
         </BrowserRouter>
@@ -47,7 +81,7 @@ describe('Dashboard Component', () => {
 
   it('renders projects data after loading', async () => {
     render(
-      <MockedProvider mocks={mocks} addTypename={false}>
+      <MockedProvider mocks={mocks}>
         <BrowserRouter>
           <Dashboard />
         </BrowserRouter>

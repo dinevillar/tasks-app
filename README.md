@@ -61,8 +61,7 @@ Taskify is a modern, full-stack project management application built as part of 
 ## 🧪 Testing
 To run the frontend unit tests:
 ```bash
-cd frontend
-npm test
+docker-compose exec frontend npm run test
 ```
 
 ## 📂 Project Structure
