@@ -12,24 +12,21 @@ describe('Auth Store', () => {
     expect(state.user).toBeNull();
   });
 
-  it('should set token and user', () => {
-    const token = 'test-token';
+  it('should set auth state', () => {
+    const token = 'fake-token';
     const user = { id: '1', email: 'test@example.com', name: 'Test User' };
-    
-    useAuthStore.getState().setToken(token);
-    useAuthStore.getState().setUser(user);
-    
-    const state = useAuthStore.getState();
-    expect(state.token).toBe(token);
-    expect(state.user).toEqual(user);
+
+    useAuthStore.getState().setAuth(token, user);
+
+    expect(useAuthStore.getState().token).toBe(token);
+    expect(useAuthStore.getState().user).toEqual(user);
   });
 
   it('should clear state on logout', () => {
-    useAuthStore.getState().setToken('token');
+    useAuthStore.getState().setAuth('token', { id: '1', email: 'a@b.com', name: 'N' });
     useAuthStore.getState().logout();
-    
-    const state = useAuthStore.getState();
-    expect(state.token).toBeNull();
-    expect(state.user).toBeNull();
+
+    expect(useAuthStore.getState().token).toBeNull();
+    expect(useAuthStore.getState().user).toBeNull();
   });
 });

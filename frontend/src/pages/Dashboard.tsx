@@ -63,7 +63,7 @@ export const Dashboard = () => {
     });
   };
 
-  if (loading) return <div className="p-8 flex justify-center"><Loader2 className="animate-spin text-indigo-600" /></div>;
+  if (loading) return <div className="p-8 flex justify-center"><Loader2 role="status" className="animate-spin text-indigo-600" /></div>;
   if (error) return <div className="p-8 text-red-500">Error loading projects</div>;
 
   const projects = data?.projects || [];

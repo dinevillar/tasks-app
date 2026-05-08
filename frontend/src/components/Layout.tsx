@@ -5,6 +5,8 @@ import { LogOut, LayoutDashboard, CheckSquare, LayoutGrid, BarChart3 } from 'luc
 import { useMutation } from '@apollo/client';
 import { TRACK_PAGE_VIEW } from '../graphql/queries';
 
+import { motion, AnimatePresence } from 'framer-motion';
+
 export const Layout = () => {
   const { user, logout } = useAuthStore();
   const navigate = useNavigate();
@@ -87,8 +89,19 @@ export const Layout = () => {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 overflow-auto">
-        <Outlet />
+      <main className="flex-1 overflow-auto bg-slate-50">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="min-h-full"
+          >
+            <Outlet />
+          </motion.div>
+        </AnimatePresence>
       </main>
     </div>
   );
